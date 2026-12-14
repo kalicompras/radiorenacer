@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transmisiones en vivo – Radio Renacer Online</title>
+<style>
+  :root {
+    --fondo: #f4fafd;
+    --texto: #1d2b36;
+    --azul: #1f7fa8;
+    --azul-claro: #cfe9f4;
+    --dorado: #b8860b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #10202a;
+      --texto: #e6eef3;
+      --azul: #6fc3e6;
+      --azul-claro: #1c3a4a;
+      --dorado: #e0b84a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    font-size: 18px;
+  }
+  header {
+    background: var(--azul-claro);
+    border-bottom: 4px solid var(--dorado);
+    padding: 2.5rem 1.25rem 2rem;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0 0 .4rem;
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    color: var(--azul);
+    font-style: italic;
+  }
+  header p { margin: 0; font-size: 1rem; }
+  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h2 {
+    color: var(--azul);
+    font-size: 1.35rem;
+    margin: 2rem 0 .6rem;
+    border-left: 4px solid var(--dorado);
+    padding-left: .75rem;
+  }
+  .tabla { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td {
+    text-align: left;
+    padding: .65rem .75rem;
+    border-bottom: 1px solid var(--azul-claro);
+  }
+  th { color: var(--azul); }
+  footer { text-align: center; font-size: .9rem; padding: 1rem 1.25rem 2rem; opacity: .8; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Transmisiones en vivo</h1>
+  <p>Radio Renacer Online · Horario de Chile</p>
+</header>
+
+<main>
+
+<!-- ===== INSTRUCCIONES PARA EDITAR =====
+     1. Cambia solo el texto que está entre las etiquetas.
+     2. Cada fila es un programa: <tr> ... </tr>
+     3. Para agregar un programa, copia una fila completa y pégala debajo.
+     4. Para borrar un programa, borra su fila completa.
+     ===================================== -->
+
+<h2>Programación semanal</h2>
+<div class="tabla">
+<table>
+  <tr><th>Día</th><th>Hora</th><th>Transmisión</th></tr>
+  <tr><td>Martes</td><td>19:00 hrs</td><td>Culto en vivo Iglesia Evangélica “Renacer en el amor de Dios”</td></tr>
+  <tr><td>Miércoles</td><td>20:00 hrs</td><td>Programa radial “A la luz de la Palabra”</td></tr>
+  <tr><td>Viernes</td><td>19:00 hrs</td><td>Culto en vivo Iglesia Evangélica “Renacer en el amor de Dios”</td></tr>
+  <tr><td>Domingo</td><td>10:00 hrs</td><td>Programa radial “Renacer en el amor de Dios”</td></tr>
+  <tr><td>Domingo</td><td>17:30 hrs</td><td>Culto en vivo Iglesia Evangélica “Renacer en el amor de Dios”</td></tr>
+</table>
+</div>
+
+<h2>Avisos</h2>
+<p>Fuera de estos horarios, la radio transmite música cristiana las 24 horas.</p>
+
+<h2>Contacto</h2>
+<p>Pedidos de oración y consultas por WhatsApp o escríbenos a <a href="mailto:radiorenaceronline@gmail.com">radiorenaceronline@gmail.com</a>.</p>
+
+</main>
+
+<footer>© 2026 Radio Renacer Online</footer>
+
+</body>
+</html>

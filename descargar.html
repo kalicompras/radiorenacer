@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Descargar Radio Renacer Online</title>
+<title>Descargar y escuchar Radio Renacer Online</title>
 <style>
   :root {
     --fondo: #f4fafd;
@@ -11,6 +11,7 @@
     --azul: #1f7fa8;
     --azul-claro: #cfe9f4;
     --dorado: #b8860b;
+    --boton: #1f7fa8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -19,6 +20,7 @@
       --azul: #6fc3e6;
       --azul-claro: #1c3a4a;
       --dorado: #e0b84a;
+      --boton: #17698f;
     }
   }
   * { box-sizing: border-box; }
@@ -43,7 +45,7 @@
     font-style: italic;
   }
   header p { margin: 0; font-size: 1rem; }
-  main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
   h2 {
     color: var(--azul);
     font-size: 1.35rem;
@@ -51,21 +53,47 @@
     border-left: 4px solid var(--dorado);
     padding-left: .75rem;
   }
-  .descarga { text-align: center; margin: 2rem 0 1.5rem; }
+  .opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.25rem;
+    margin: 0 0 .5rem;
+  }
+  .tarjeta {
+    background: var(--azul-claro);
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem 1.3rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .tarjeta h2 {
+    border-left: 0;
+    padding-left: 0;
+    margin: 0 0 .5rem;
+    font-size: 1.5rem;
+  }
+  .bajada {
+    margin: 0 0 1.1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
   .boton {
     display: inline-block;
-    background: var(--azul);
+    background: var(--boton);
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    font-size: 1.25rem;
-    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    padding: 1rem 1.6rem;
     border-radius: 14px;
     border: 3px solid var(--dorado);
+    margin-top: auto;
   }
   .boton:visited { color: #ffffff; }
   .boton:hover { opacity: .9; }
-  .datos { font-size: .95rem; opacity: .85; margin-top: .8rem; }
+  .datos { font-size: .9rem; opacity: .85; margin: .9rem 0 0; line-height: 1.45; }
   ol { padding-left: 1.4rem; }
   li { margin-bottom: .6rem; }
   .nota {
@@ -75,6 +103,38 @@
     border-radius: 6px;
   }
   a, a:visited { color: var(--azul); }
+  .capturas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0 1.25rem;
+    align-items: start;
+  }
+  .captura {
+    margin: 0;
+    background: var(--azul-claro);
+    border-radius: 16px;
+    padding: .8rem .8rem .95rem;
+    text-align: center;
+  }
+  .captura img {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+    margin: 0 auto .7rem;
+    border-radius: 12px;
+  }
+  .captura figcaption {
+    font-size: .92rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+  @media (max-width: 640px) {
+    .capturas { grid-template-columns: 1fr; }
+    .captura img { max-width: 230px; }
+    .captura figcaption { max-width: 320px; margin-left: auto; margin-right: auto; }
+  }
   footer { text-align: center; font-size: .9rem; padding: 1rem 1.25rem 2rem; opacity: .8; }
 </style>
 </head>
@@ -82,17 +142,30 @@
 
 <header>
   <h1>Radio Renacer Online</h1>
-  <p>Aplicación para Android · Radio cristiana en vivo las 24 horas</p>
+  <p>Radio cristiana en vivo las 24 horas · Elige tu dispositivo</p>
 </header>
 
 <main>
 
-<div class="descarga">
-  <a class="boton" href="https://github.com/kalicompras/radiorenacer/releases/latest/download/radio-renacer.apk">Descargar la aplicación</a>
-  <p class="datos">Última versión disponible · Aproximadamente 10 MB · Android 6 o superior</p>
+<div class="opciones">
+
+  <section class="tarjeta" aria-labelledby="t-android">
+    <h2 id="t-android">Android</h2>
+    <p class="bajada">Descarga la aplicación y tendrás la radio con reproducción automática y avisos de «En Vivo».</p>
+    <a class="boton" href="https://github.com/kalicompras/radiorenacer/releases/latest/download/radio-renacer.apk" target="_blank" rel="noopener">Descargar la aplicación</a>
+    <p class="datos">Última versión disponible · Aproximadamente 10 MB · Android 6 o superior</p>
+  </section>
+
+  <section class="tarjeta" aria-labelledby="t-iphone">
+    <h2 id="t-iphone">iPhone</h2>
+    <p class="bajada">Ábrela en Safari y déjala como acceso directo en la pantalla de inicio, con el ícono de la radio.</p>
+    <a class="boton" href="https://kalicompras.github.io/radiorenacer/" target="_blank" rel="noopener">Abrir versión para iPhone</a>
+    <p class="datos">No necesita instalación · Se agrega a la pantalla de inicio</p>
+  </section>
+
 </div>
 
-<h2>Cómo instalarla</h2>
+<h2>Android: cómo instalarla</h2>
 <ol>
   <li>Toca el botón <strong>Descargar la aplicación</strong>.</li>
   <li>Si el navegador avisa que el archivo puede ser dañino, elige <strong>Descargar de todos modos</strong> (Android lo advierte porque la app no viene de Play Store).</li>
@@ -104,10 +177,42 @@
 
 <p class="nota">Si ya tienes instalada esta aplicación, al instalar la nueva versión se actualiza y conservas tus ajustes. No necesitas desinstalarla.</p>
 
+<h2>Android: qué hacer cuando avisa Google Play Protect</h2>
+<p>Al instalar la app puede aparecer una pantalla oscura de <strong>Google Play Protect</strong> que dice «Se recomienda analizar la app». Es normal: pasa porque la app se descarga desde esta página y no desde Play Store. Esto es lo que debes tocar:</p>
+
+<div class="capturas">
+  <figure class="captura">
+    <img src="android-playprotect-1.jpg" alt="Pantalla de Google Play Protect que dice Se recomienda analizar la app, con la opción Más detalles" width="720" height="1092" loading="lazy">
+    <figcaption><strong>1.</strong> Si ves <strong>«Más detalles»</strong>, tócalo para ver las opciones.</figcaption>
+  </figure>
+  <figure class="captura">
+    <img src="android-playprotect-2.jpg" alt="Pantalla de Google Play Protect con la opción Instalar sin analizar" width="720" height="1246" loading="lazy">
+    <figcaption><strong>2.</strong> Toca <strong>«Instalar sin analizar»</strong>. No toques «No instalar app».</figcaption>
+  </figure>
+  <figure class="captura">
+    <img src="android-notificaciones.jpg" alt="Aviso de Android que pregunta si permites que Radio Renacer Online te envíe notificaciones" width="720" height="1456" loading="lazy">
+    <figcaption><strong>3.</strong> Al abrir la app por primera vez, toca <strong>«Permitir»</strong> para recibir el aviso de <strong>En Vivo</strong>.</figcaption>
+  </figure>
+</div>
+
+<p class="nota"><strong>«Instalar sin analizar» no daña tu celular:</strong> solo significa que Google no revisó la app antes de instalarla. Es la aplicación de Radio Renacer Online descargada desde este enlace oficial. Si prefieres, puedes tocar «Analizar app» y esperar el resultado. Si tocaste «No instalar app», vuelve a tocar el botón <strong>Descargar la aplicación</strong>. En el aviso de las notificaciones, si tocas «No permitir» la radio funciona igual, pero no recibirás el aviso de «En Vivo».</p>
+
+<h2>iPhone: cómo dejarla como acceso directo</h2>
+<ol>
+  <li>Toca el botón <strong>Abrir versión para iPhone</strong>: se abrirá la radio en Safari.</li>
+  <li>Toca el botón <strong>Compartir</strong> (el cuadrito con la flecha hacia arriba).</li>
+  <li>Desliza hacia abajo y elige <strong>Agregar a pantalla de inicio</strong>.</li>
+  <li>Toca <strong>Agregar</strong>. Quedará el ícono de Radio Renacer en tu pantalla de inicio, como una app más.</li>
+  <li>Ábrela desde ese ícono y toca el botón <strong>▶</strong> para escuchar. El iPhone pide tocar Play la primera vez.</li>
+</ol>
+
+<p class="nota">En iPhone la radio sigue sonando con la pantalla bloqueada o al cambiar de app. Si la cierras desde el selector de apps, se detiene: ábrela de nuevo y toca <strong>▶</strong>. Los avisos automáticos de «En Vivo» no están disponibles en la versión web del iPhone; puedes revisar los horarios para saber cuándo hay transmisiones.</p>
+
 <h2>Qué incluye</h2>
 <ul>
-  <li>Radio en vivo las 24 horas, con reproducción automática al abrir.</li>
-  <li>Aviso al celular cuando comienza una transmisión en vivo.</li>
+  <li>Radio en vivo las 24 horas.</li>
+  <li>En Android: reproducción automática al abrir y aviso al celular cuando comienza una transmisión en vivo.</li>
+  <li>En iPhone: ícono en la pantalla de inicio, controles en la pantalla bloqueada (logo y título) y reconexión automática.</li>
   <li>Horarios, WhatsApp, Facebook, YouTube y Política de privacidad.</li>
   <li>Funciona en segundo plano y en la pantalla bloqueada.</li>
 </ul>

@@ -1,0 +1,462 @@
+:root {
+  --azul: #1F7FA8;
+  --fondo: #BFE3F2;
+  --texto: #1D2B36;
+  --rojo: #D32F2F;
+  --dorado: #E0B84A;
+  --azul-claro: #CFE9F4;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.sin-scroll {
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* ===== Estructura principal ===== */
+#app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  background: var(--azul);
+  color: #fff;
+  padding: calc(6px + env(safe-area-inset-top)) 8px 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+
+.marca {
+  flex: 1;
+  min-width: 0;
+  margin: 0 2px 0 2px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(12px, 4vw, 19px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icono {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.icono svg {
+  width: 25px;
+  height: 25px;
+  display: block;
+}
+
+.icono:active {
+  background: rgba(255, 255, 255, .18);
+}
+
+/* Pantallas muy angostas (iPhone SE de 1ª generación y similares) */
+@media (max-width: 350px) {
+  .barra {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+
+  .icono {
+    width: 42px;
+    height: 42px;
+  }
+
+  .icono svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .marca {
+    font-size: 11px;
+  }
+}
+
+.principal {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 20px calc(22px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.estado {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(22px, 6.6vw, 27px);
+  line-height: 1.25;
+  color: var(--azul);
+}
+
+.estado.en-vivo {
+  color: var(--rojo);
+}
+
+.titulo-cancion {
+  margin: 8px 0 0;
+  min-height: 1.4em;
+  max-width: 92%;
+  color: var(--texto);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.logo-caja {
+  margin: 16px 0 10px;
+}
+
+.logo {
+  width: min(60vw, 230px);
+  max-width: 230px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .15));
+}
+
+.btn-play {
+  width: 96px;
+  height: 96px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--azul);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform .12s ease;
+}
+
+.btn-play svg {
+  width: 84px;
+  height: 84px;
+  display: block;
+}
+
+.btn-play:active {
+  transform: scale(.95);
+}
+
+/* Distintivo de la versión para iPhone (debajo del botón de Play) */
+.para-iphone {
+  margin: 10px 0 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .6);
+  color: #145C7C;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* ===== Menú lateral ===== */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(0, 0, 0, .45);
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;
+  width: min(84vw, 320px);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  overflow-y: auto;
+  box-shadow: 4px 0 16px rgba(0, 0, 0, .25);
+  transform: translateX(-102%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility .22s ease;
+}
+
+.menu.abierto {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.menu-cabecera {
+  padding: 18px 20px 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--azul);
+  border-bottom: 1px solid #e3eef3;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  border: 0;
+  background: #fff;
+  padding: 14px 20px;
+  font-size: 17px;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:active {
+  background: #eef7fb;
+}
+
+.item svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.ic-wa { color: #25D366; }
+.ic-web { color: var(--azul); }
+.ic-fb { color: #1877F2; }
+.ic-yt { color: #FF0000; }
+.ic-vivo { color: var(--rojo); }
+.ic-priv { color: #526873; }
+.ic-dl { color: var(--azul); }
+
+.separador {
+  height: 1px;
+  background: #e3eef3;
+  margin: 6px 0;
+}
+
+/* ===== Visor de páginas ===== */
+.visor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--azul);
+}
+
+.visor-barra {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  background: var(--azul);
+  padding: calc(8px + env(safe-area-inset-top)) 8px 8px;
+}
+
+.visor-boton {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  padding: 10px 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.visor-atras {
+  display: flex;
+  align-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.visor-flecha {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.visor-atras-texto {
+  margin-left: 2px;
+}
+
+/* En Transmisiones en vivo y Política de privacidad solo se ven las flechas */
+.visor.solo-flechas .visor-ir,
+.visor.solo-flechas .visor-atras-texto {
+  display: none;
+}
+
+.visor-centro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  text-align: right;
+  padding-right: 6px;
+}
+
+.visor-ir {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.visor-titulo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.15;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.visor-abrir {
+  font-size: 24px;
+  line-height: 1;
+  padding: 10px 10px;
+}
+
+.visor-progreso {
+  position: relative;
+  height: 4px;
+  background: var(--azul-claro);
+  overflow: hidden;
+}
+
+.visor-progreso::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: var(--dorado);
+  animation: cargando 1.1s linear infinite;
+}
+
+@keyframes cargando {
+  to { left: 100%; }
+}
+
+.visor-iframe {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: #fff;
+}
+
+/* ===== Modal de avisos ===== */
+.modal-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  color: var(--texto);
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+}
+
+.modal h2 {
+  margin: 0 0 10px;
+  color: var(--azul);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+}
+
+.modal p {
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.modal-botones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.boton {
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  background: var(--azul);
+  color: #fff;
+  cursor: pointer;
+}
+
+.boton-secundario {
+  background: #E6F3F9;
+  color: #17698f;
+}
